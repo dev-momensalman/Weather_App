@@ -79,18 +79,12 @@ lib/
 git clone https://github.com/dev-momensalman/Weather_App.git
 cd Weather_App
 flutter pub get
-flutter run
+flutter run --dart-define=WEATHER_API_KEY=YOUR_WEATHERAPI_KEY
 ```
 
-## API Configuration
+## API Key Configuration
 
-The API request logic is currently inside:
-
-```text
-lib/data/data_providers/weather_provider.dart
-```
-
-For production or public releases, move the API key out of source code and load it from an environment/config file that is not committed to the repository.
+The WeatherAPI key is loaded at compile time via `--dart-define=WEATHER_API_KEY=...` inside `lib/data/data_providers/weather_provider.dart` (`String.fromEnvironment`). Copy `.env.example` for local reference and never commit real API keys.
 
 ## Notes for Reviewers
 
